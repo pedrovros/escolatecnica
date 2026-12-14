@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroBR</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Playfair+Display:wght@900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <video id="bg-video" autoplay muted loop playsinline preload="auto">
+        <source src="videos/download.mp4" type="video/mp4">
+    </video>
+
+    <header>
+        <h1>AGROBRASIL</h1>
+        <nav>
+            <a href="#">Início</a>
+            <a href="#">Sobre</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+        <h1>PLANEJAR, PRODUZIR, EVOLUIR.</h1>
+        </section>
+        <section>
+            <img src="/assets/agrbr.jpg" alt="foto2">
+            <p>
+                A força do agronegócio brasileiro que alimenta o futuro,
+                unindo tecnologia, inovação e produtividade no campo.
+            </p>
+        </section>
+        <section>
+            <img src="/assets/96f47553-cab4-468b-8dcc-5fe868f94797 (1).png" alt="foto3">
+            <p>
+                Do campo à inovação, cultivamos o futuro e colhemos resultados.
+            </p>
+        </section>
+        <section>
+            <img src="/assets/96f47553-cab4-468b-8dcc-5fe868f94797 (1).png" alt="foto3">
+            <p>
+                Agro forte, Brasil ainda maior: plantando oportunidades e cultivando o progresso.
+            </p>
+        </section>
+        <section>
+            <img src="/assets/colheita-soja.webp" alt="foto4">
+            <p>
+                Do campo ao mundo: o Brasil planta o futuro.
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const video = document.getElementById("bg-video");
+        video.muted = true;
+        video.play().catch(() => {});
+    </script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+:root {
+    --verde-escuro: #0b3d1e;
+    --verde: #2e8b3d;
+    --verde-claro: #8fd18a;
+    --dourado: #e3b341;
+    --branco: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: var(--verde-escuro);
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    color: var(--branco);
+    background: transparent;
+}
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(11, 61, 30, 0.55) 0%,
+        rgba(0, 0, 0, 0.25) 50%,
+        rgba(11, 61, 30, 0.65) 100%
+    );
+    z-index: -1;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    padding: 18px clamp(16px, 6%, 80px);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    z-index: 10;
+}
+
+header h1 {
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(1.1rem, 4vw, 1.5rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--branco);
+}
+
+
+nav {
+    display: flex;
+    gap: clamp(16px, 3vw, 32px);
+}
+
+nav a {
+    position: relative;
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 6px 0;
+    transition: color 0.3s ease;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--dourado);
+    transition: width 0.3s ease;
+}
+
+nav a:hover {
+    color: var(--dourado);
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+
+main {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 3vw, 40px);
+    align-items: stretch;
+    padding: 0 clamp(16px, 6%, 80px) 80px;
+}
+
+main > section:first-child {
+    grid-column: 1 / -1;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 0 60px;
+}
+
+main h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(2rem, 8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    max-width: 900px;
+    text-shadow: 0 4px 25px rgba(0, 0, 0, 0.6);
+    animation: aparecer 1.4s ease both;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main > section:not(:first-child) {
+    display: flex;
+    flex-direction: column;
+    background: rgba(11, 61, 30, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+main > section:not(:first-child):hover {
+    transform: translateY(-6px);
+    border-color: var(--dourado);
+}
+
+main > section:not(:first-child) img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+main > section:not(:first-child) p {
+    flex: 1;
+    padding: 20px 22px 26px;
+    font-weight: 600;
+    font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+    line-height: 1.5;
+}
+
+
+@media (max-width: 900px) {
+    nav a {
+        font-size: 0.85rem;
+        letter-spacing: 1px;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 5%;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    nav a {
+        font-size: 0.8rem;
+    }
+
+    main {
+        grid-template-columns: 1fr;
+        padding: 0 5% 60px;
+    }
+
+    main > section:first-child {
+        padding: 140px 0 40px;
+    }
+}
+
+
+@media (max-height: 500px) and (orientation: landscape) {
+    header {
+        flex-direction: row;
+        padding: 8px 5%;
+    }
+
+    main > section:first-child {
+        padding-top: 80px;
+    }
+
+    main h1 {
+        font-size: clamp(1.6rem, 6vw, 3rem);
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+    main h1 {
+        animation: none;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    main > section:not(:first-child) {
+        transition: none;
+    }
+}
